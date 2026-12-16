@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRM AP Placement &amp; DSA Tracker — Challa Charith</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Weekly Placement &amp; DSA Tracker</h1>
+      <p class="sub">5–8 DSA problems/week · 3-7-21 spaced repetition · Tier 2 lock-in + Tier 1 stretch</p>
+    </div>
+    <div class="header-actions">
+      <span id="syncBadge" class="tag mono" style="align-self:center">Loading...</span>
+      <button id="setKeyBtn" class="btn-ghost" type="button" style="display:none">Access Key</button>
+      <button id="exportBtn" class="btn-ghost" type="button">Export Backup</button>
+      <label class="btn-ghost" style="cursor:pointer">
+        Import <input id="importInput" type="file" accept=".json" hidden />
+      </label>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Summary stats -->
+    <section class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-label">DSA Solved</span>
+        <strong id="statSolved">0 / 0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Mastered (21d)</span>
+        <strong id="statMastered">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Due for Review Today</span>
+        <strong id="statDue" class="accent">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Active Week</span>
+        <select id="activeWeekSelect"></select>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="week" type="button">This Week</button>
+      <button class="tab" data-tab="due" type="button">Due for Review <span id="dueBadge" class="pill">0</span></button>
+      <button class="tab" data-tab="bank" type="button">All DSA Problems</button>
+      <button class="tab" data-tab="roadmap" type="button">10-Week Roadmap</button>
+    </nav>
+
+    <!-- Tab: This Week -->
+    <section id="tab-week" class="tab-panel active">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 id="weekTitle">Week 1</h2>
+            <p id="weekTarget" class="sub"></p>
+          </div>
+          <span id="weekProgress" class="mono accent">0%</span>
+        </div>
+        <h3 class="mini-head">Weekly To-Do Checklist</h3>
+        <div id="weekTodos" class="todo-list"></div>
+        <div class="add-todo-row">
+          <input id="customTodoInput" type="text" placeholder="Add your own task for this week..." />
+          <button id="addTodoBtn" class="btn-primary" type="button">Add</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="mini-head">This Week's DSA Set</h3>
+        <div id="weekProblems" class="problem-list"></div>
+      </div>
+    </section>
+
+    <!-- Tab: Due for Review -->
+    <section id="tab-due" class="tab-panel">
+      <div class="panel">
+        <h2 style="margin-bottom:6px">3-7-21 Spaced Repetition Queue</h2>
+        <p class="sub" style="margin-bottom:16px">Re-solve each problem from scratch without looking at the solution. Click <strong>Mark Reviewed</strong> to advance to the next interval (Day 3 &rarr; Day 7 &rarr; Day 21 &rarr; Mastered).</p>
+        <div id="dueProblems" class="problem-list"></div>
+      </div>
+    </section>
+
+    <!-- Tab: All DSA Problems -->
+    <section id="tab-bank" class="tab-panel">
+      <div class="panel">
+        <div class="filters">
+          <select id="filterTopic"><option value="all">All Topics</option></select>
+          <select id="filterTier">
+            <option value="all">All Tiers</option>
+            <option value="Tier 2">Tier 2 Core</option>
+            <option value="Tier 1">Tier 1 Stretch</option>
+          </select>
+          <select id="filterStatus">
+            <option value="all">All Status</option>
+            <option value="unsolved">Unsolved</option>
+            <option value="solved">Solved / Reviewing</option>
+            <option value="mastered">Mastered</option>
+          </select>
+          <input id="searchInput" type="search" placeholder="Search problem or pattern..." />
+        </div>
+        <div id="bankProblems" class="problem-list"></div>
+      </div>
+    </section>
+
+    <!-- Tab: 10-Week Roadmap -->
+    <section id="tab-roadmap" class="tab-panel">
+      <div id="roadmapList" class="roadmap-grid"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
